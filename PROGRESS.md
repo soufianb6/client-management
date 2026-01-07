@@ -25,5 +25,16 @@ Learning path: Next.js + TypeScript + Prisma (learn by building)
 - Prisma is the bridge between Next.js (server) and the database
 - Security-first: DB never touched from browser
 
-Next phase:
+## Next phase:
 - Phase 1: Authentication (slow, simple, security-first)
+
+User → Login
+→ Session created
+→ Dashboard (server-protected)
+→ Clients fetched (scoped to user)
+→ Form submitted
+→ Server Action runs (auth + role check)
+→ Prisma writes to DB
+→ Page revalidated
+→ UI updates
+
