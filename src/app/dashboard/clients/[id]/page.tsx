@@ -8,13 +8,14 @@ import { FormSubmitButton } from "@/app/components/FormSubmitButton";
 export default async function ClientPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
   const session = await auth();
   if (!session?.user) redirect("/login");
 
   // Ownership enforced here (server truth)
-  const client = await getClientByIdForUser(params.id, session.user.id);
+  const client = await getClientByIdForUser(id, session.user.id);
   if (!client) redirect("/dashboard");
 
   const isOwner = session.user.role === "OWNER";

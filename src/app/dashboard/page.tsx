@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { LogoutButton } from "./LogoutButton";
 import { createClient } from "./actions";
-
+import Link from "next/link";
 export default async function DashboardPage() {
   const session = await auth();
   if (!session) redirect("/login");
@@ -46,7 +46,12 @@ export default async function DashboardPage() {
         <ul>
           {clients.map((c) => (
             <li key={c.id}>
-              <strong><a href={`/dashboard/clients/${c.id}`} className="underline underline-offset-4" >{c.name}</a></strong>
+        <Link
+          href={`/dashboard/clients/${c.id}`}
+          className="underline underline-offset-4"
+        >
+          {c.name}
+         </Link>
               {c.email ? ` — ${c.email}` : ""}
             </li>
           ))}
