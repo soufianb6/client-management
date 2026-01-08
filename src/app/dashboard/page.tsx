@@ -46,7 +46,7 @@ export default async function DashboardPage() {
         <ul>
           {clients.map((c) => (
             <li key={c.id}>
-              <strong>{c.name}</strong>
+              <strong><a href={`/dashboard/clients/${c.id}`} className="underline underline-offset-4" >{c.name}</a></strong>
               {c.email ? ` — ${c.email}` : ""}
             </li>
           ))}
